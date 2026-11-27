@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>コスパ最強遊び</title>
+</head>
+<body>
+
+<h1>💰コスパ最強遊び💰</h1>
+
+<h2>新規投稿</h2>
+
+<form
+    action="/post"
+    method="POST"
+    enctype="multipart/form-data"
+>
+
+    <input
+        type="text"
+        name="title"
+        placeholder="タイトル"
+        required
+    >
+
+    <br><br>
+
+    <textarea
+        name="content"
+        placeholder="内容"
+        required
+    ></textarea>
+
+    <br><br>
+
+    <input
+        type="number"
+        name="budget"
+        placeholder="予算"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="area"
+        placeholder="地域"
+        required
+    >
+
+    <br><br>
+
+    <select name="category">
+
+        <option value="無料スポット">
+            無料スポット
+        </option>
+
+        <option value="学割情報">
+            学割情報
+        </option>
+
+        <option value="グルメ">
+            グルメ
+        </option>
+
+        <option value="イベント">
+            イベント
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>画像を選択</label>
+
+    <br>
+
+    <input
+        type="file"
+        name="image"
+        accept="image/*"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        投稿
+    </button>
+
+</form>
+
+<hr>
+
+<h2>投稿一覧</h2>
+
+{% for post in posts %}
+
+<div
+    style="
+        border:1px solid #ccc;
+        padding:15px;
+        margin:15px;
+    "
+>
+
+    <h3>{{ post.title }}</h3>
+
+    {% if post.image_url %}
+
+    <img
+        src="{{ post.image_url }}"
+        alt="投稿画像"
+        width="300"
+    >
+
+    <br><br>
+
+    {% endif %}
+
+    <p>{{ post.content }}</p>
+
+    <p>
+        予算：
+        {{ post.budget }}円
+    </p>
+
+    <p>
+        地域：
+        {{ post.area }}
+    </p>
+
+    <p>
+        カテゴリ：
+        {{ post.category }}
+    </p>
+
+    <small>
+        投稿日：
+        {{ post.posted_at }}
+    </small>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>コスパ最強遊び</title>
     <link
     rel="stylesheet"
@@ -10,144 +11,105 @@
 </head>
 <body>
 
-<h1>💰コスパ最強遊び💰</h1>
+<main class="page-shell">
+    <header class="hero">
+        <p class="hero-kicker">STUDENT BARGAIN GUIDE</p>
+        <h1>コスパ最強遊び</h1>
+        <p class="hero-text">お財布にやさしいスポットや学割を、みんなでシェア！</p>
+    </header>
 
-<h2>新規投稿</h2>
+<section class="create-section">
+    <div class="section-heading">
+        <span class="section-number">01</span>
+        <h2>新規投稿</h2>
+    </div>
 
 <form
+    class="post-form"
     action="/post"
     method="POST"
     enctype="multipart/form-data"
 >
+    <div class="form-grid">
+        <label class="field field-wide">
+            <span>タイトル</span>
+            <input type="text" name="title" placeholder="例：500円で遊べるカラオケ" required>
+        </label>
 
-    <input
-        type="text"
-        name="title"
-        placeholder="タイトル"
-        required
-    >
+        <label class="field field-wide">
+            <span>おすすめポイント</span>
+            <textarea name="content" placeholder="安く楽しめる理由やおすすめポイントを書こう" required></textarea>
+        </label>
 
-    <br><br>
+        <label class="field">
+            <span>予算（円）</span>
+            <input type="number" name="budget" placeholder="500" min="0" required>
+        </label>
 
-    <textarea
-        name="content"
-        placeholder="内容"
-        required
-    ></textarea>
+        <label class="field">
+            <span>地域</span>
+            <input type="text" name="area" placeholder="例：新宿" required>
+        </label>
 
-    <br><br>
+        <label class="field field-wide">
+            <span>カテゴリ</span>
+            <select name="category">
+                <option value="無料スポット">無料スポット</option>
+                <option value="学割情報">学割情報</option>
+                <option value="グルメ">グルメ</option>
+                <option value="イベント">イベント</option>
+            </select>
+        </label>
 
-    <input
-        type="number"
-        name="budget"
-        placeholder="予算"
-        required
-    >
+        <label class="field file-field field-wide">
+            <span>画像を選択</span>
+            <input type="file" name="image" accept="image/*">
+        </label>
+    </div>
 
-    <br><br>
-
-    <input
-        type="text"
-        name="area"
-        placeholder="地域"
-        required
-    >
-
-    <br><br>
-
-    <select name="category">
-
-        <option value="無料スポット">
-            無料スポット
-        </option>
-
-        <option value="学割情報">
-            学割情報
-        </option>
-
-        <option value="グルメ">
-            グルメ
-        </option>
-
-        <option value="イベント">
-            イベント
-        </option>
-
-    </select>
-
-    <br><br>
-
-    <label>画像を選択</label>
-
-    <br>
-
-    <input
-        type="file"
-        name="image"
-        accept="image/*"
-    >
-
-    <br><br>
-
-    <button type="submit">
-        投稿
-    </button>
+    <button type="submit">投稿する</button>
 
 </form>
+</section>
 
-<hr>
+<section class="posts-section">
+    <div class="section-heading">
+        <span class="section-number">02</span>
+        <h2>みんなのおすすめ</h2>
+    </div>
 
-<h2>投稿一覧</h2>
-
+<div class="posts">
 {% for post in posts %}
+<article class="post-card">
 
-<div
-    style="
-        border:1px solid #ccc;
-        padding:15px;
-        margin:15px;
-    "
->
-
-    <h3>{{ post.title }}</h3>
+    <div class="card-top">
+        <span class="tag">{{ post.category }}</span>
+        <small>{{ post.posted_at }}</small>
+    </div>
 
     {% if post.image_url %}
-
-    <img
-        src="{{ post.image_url }}"
-        alt="投稿画像"
-        width="300"
-    >
-
-    <br><br>
-
+    <div class="post-image-wrap">
+        <img src="{{ post.image_url }}" alt="{{ post.title }}の投稿画像">
+    </div>
     {% endif %}
 
+    <h3>{{ post.title }}</h3>
     <p>{{ post.content }}</p>
 
-    <p>
-        予算：
-        {{ post.budget }}円
-    </p>
-
-    <p>
-        地域：
-        {{ post.area }}
-    </p>
-
-    <p>
-        カテゴリ：
-        {{ post.category }}
-    </p>
-
-    <small>
-        投稿日：
-        {{ post.posted_at }}
-    </small>
-
+    <div class="post-meta">
+        <span><b>予算</b>{{ post.budget }}円</span>
+        <span><b>地域</b>{{ post.area }}</span>
+    </div>
+</article>
+{% else %}
+<div class="empty-state">
+    <p>まだ投稿がありません。</p>
+    <span>最初のおすすめを共有してみよう！</span>
 </div>
-
 {% endfor %}
+</div>
+</section>
+</main>
 
 </body>
 </html>
